@@ -21,14 +21,23 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 CF = "https://www.curseforge.com"
 UA = {"User-Agent": "Mozilla/5.0 (Kalimo Addon-Zentrale; +https://discord.gg/C7a5EXKqH8)"}
 BERLIN = ZoneInfo("Europe/Berlin")
+# off: Downloads von Dateien, die auf CurseForge nicht mehr gelistet sind (Stand 1.1.2027).
+# tab: ob Kommentare auf der Projektseite eingeschaltet sind.
 ADDONS = [
-    {"id": "waystone", "pid": 1744819, "slug": "waystone-forever-bis", "name": "Waystone", "sub": "BiS, Dungeon-Journal, Simulation"},
-    {"id": "hawkstring", "pid": 1853681, "slug": "hawkstring-auto-shot-swing-timer-for-hunters", "name": "Hawkstring", "sub": "Auto-Shot-Timer für Jäger"},
-    {"id": "shadowblades", "pid": 1807854, "slug": "shadowblades-hud", "name": "ShadowBlades HUD", "sub": "HUD für Schurken, von Invisuria"},
-    {"id": "combosmith", "pid": 1913518, "slug": "combosmith", "name": "Combosmith", "sub": "Combos und Makros"},
-    {"id": "runerivals", "pid": 1902766, "slug": "rune-rivals", "name": "Rune Rivals", "sub": "Kartenduelle und Match-3"},
-    {"id": "holdfast", "pid": 1903331, "slug": "holdfast-battleground-timers-callouts", "name": "Holdfast", "sub": "Schlachtfeld-Timer"},
-    {"id": "threat", "pid": 1768719, "slug": "kalimo-threat", "name": "Classic Threat Reworked", "sub": "Bedrohungsanzeige für Classic Era"},
+    {"id": "waystone", "pid": 1744819, "slug": "waystone-forever-bis", "name": "Waystone", "sub": "BiS, Dungeon-Journal, Simulation", "off": 626, "tab": True,
+     "logo": "https://media.forgecdn.net/avatars/thumbnails/2341/880/256/256/639338268080448948.webp"},
+    {"id": "hawkstring", "pid": 1853681, "slug": "hawkstring-auto-shot-swing-timer-for-hunters", "name": "Hawkstring", "sub": "Auto-Shot-Timer für Jäger", "off": 0, "tab": False,
+     "logo": "https://media.forgecdn.net/avatars/thumbnails/2272/484/256/256/639320800521961871.png"},
+    {"id": "shadowblades", "pid": 1807854, "slug": "shadowblades-hud", "name": "ShadowBlades HUD", "sub": "HUD für Schurken, von Invisuria", "off": 0, "tab": True,
+     "logo": "https://media.forgecdn.net/avatars/thumbnails/2370/816/256/256/639343467666473307.png"},
+    {"id": "combosmith", "pid": 1913518, "slug": "combosmith", "name": "Combosmith", "sub": "Combos und Makros", "off": 0, "tab": True,
+     "logo": "https://media.forgecdn.net/avatars/thumbnails/2355/94/256/256/639340829382799086.png"},
+    {"id": "runerivals", "pid": 1902766, "slug": "rune-rivals", "name": "Rune Rivals", "sub": "Kartenduelle und Match-3", "off": 0, "tab": True,
+     "logo": "https://media.forgecdn.net/avatars/thumbnails/2340/162/256/256/639337905580610614.png"},
+    {"id": "holdfast", "pid": 1903331, "slug": "holdfast-battleground-timers-callouts", "name": "Holdfast", "sub": "Schlachtfeld-Timer", "off": 8, "tab": True,
+     "logo": "https://media.forgecdn.net/avatars/thumbnails/2340/977/256/256/639338082926254202.png"},
+    {"id": "threat", "pid": 1768719, "slug": "kalimo-threat", "name": "Classic Threat Reworked", "sub": "Bedrohungsanzeige für Classic Era", "off": 0, "tab": False,
+     "logo": "https://media.forgecdn.net/avatars/thumbnails/2152/707/256/256/639286909190217974.png"},
 ]
 problems = []
 
@@ -83,31 +92,9 @@ def version_of(name):
     return ".".join(p for p in m.groups()[:4] if p) + (m.group(5) or "") if m else (name or "?")
 
 
-def number(s):
-    return int(re.sub(r"\D", "", s))
-
-
-def project_page(slug):
-    """Genaue Gesamtzahl, Favoriten und Logo stehen nur auf der Seite selbst."""
-    p = get(f"{CF}/wow/addons/{slug}/files/all?page=1&pageSize=20&showAlphaFiles=hide", "text/html")
-    r = {}
-    m = re.search(r"Downloads</span></dt><dd>([\d.,]+)</dd>", p)
-    if m:
-        r["dl"] = number(m.group(1))
-    m = re.search(r"Favorites: ([\d.,]+)", p)
-    if m:
-        r["fav"] = number(m.group(1))
-    m = re.search(r'og:image" content="(https://media\.forgecdn\.net/[^"]+)"', p)
-    if m:
-        r["logo"] = m.group(1)
-    m = re.search(r"Project ID</span></dt><dd>\D{0,400}?(\d{5,})", p)
-    if m:
-        r["pid"] = int(m.group(1))
-    m = re.search(r"(?s)<h1[^>]*>(.*?)</h1>", p)
-    if m:
-        r["title"] = text_of(m.group(1))
-    r["tab"] = bool(re.search(r'/comments"[^>]*>', p))
-    return r
+def widget(ref):
+    """CFWidget kennt Gesamtzahl und Logo, hinkt aber etwas hinterher."""
+    return json.loads(get(f"https://api.cfwidget.com/{ref}", "application/json"))
 
 
 def files_of(pid):
@@ -150,13 +137,15 @@ def comments_of(pid, addon):
 def discover(known):
     """Neue Addons des Autors tauchen von selbst auf."""
     try:
-        p = get(f"{CF}/members/{AUTHOR}/projects", "text/html")
-        for slug in dict.fromkeys(re.findall(r"/wow/addons/([a-z0-9-]+)/download/", p)):
-            if slug not in known:
-                info = project_page(slug)
-                if info.get("pid"):
-                    name = re.split(r"\s+[–—-]\s+", info.get("title") or slug)
-                    yield {"id": slug, "pid": info["pid"], "slug": slug, "name": name[0], "sub": name[1] if len(name) > 1 else ""}
+        for x in widget(f"author/search/{AUTHOR}").get("projects", []):
+            if x["id"] not in known:
+                w = widget(x["id"])
+                url = (w.get("urls") or {}).get("curseforge") or (w.get("urls") or {}).get("project") or ""
+                slug = url.rstrip("/").split("/")[-1]
+                if "/wow/addons/" not in url:
+                    continue
+                name = re.split(r"\s+[–—-]\s+", w.get("title") or slug)
+                yield {"id": slug, "pid": x["id"], "slug": slug, "name": name[0], "sub": name[1] if len(name) > 1 else "", "off": 0, "tab": True, "logo": w.get("thumbnail")}
     except Exception as e:  # noqa: BLE001
         print("Suche nach neuen Addons:", e)
 
@@ -193,39 +182,39 @@ def main():
         tr.update(json.load(f))  # von Hand geprüfte Übersetzungen gehen vor
     prev = {a["id"]: a for a in old.get("addons", [])}
     oldthreads = old.get("threads", [])
-    extra = [{k: a[k] for k in ("id", "pid", "slug", "name", "sub")} for a in old.get("addons", []) if a["id"] not in {x["id"] for x in ADDONS}]
+    extra = [{k: a[k] for k in ("id", "pid", "slug", "name", "sub", "off", "tab", "logo")} for a in old.get("addons", []) if a["id"] not in {x["id"] for x in ADDONS}]
     todo = ADDONS + extra
-    todo += list(discover({a["slug"] for a in todo}))
+    todo += list(discover({a["pid"] for a in todo}))
     addons, threads, ok = [], [], 0
     for a in todo:
         p = prev.get(a["id"], {})
-        r = {**p, **a}
-        try:
-            info = project_page(a["slug"])
-            r["dl"] = max(info.get("dl", 0), p.get("dl", 0))
-            for k in ("fav", "logo"):
-                if k in info:
-                    r[k] = info[k]
-            r["tab"] = info["tab"]
-            ok += "dl" in info
-        except Exception as e:  # noqa: BLE001
-            problems.append(f"{a['name']}: Seite ({e})")
+        r = {**p, **a, "off": max(a["off"], p.get("off", 0))}
         try:
             r["files"] = files_of(a["pid"])
-            if not r.get("dl"):
-                r["dl"] = sum(f["n"] for f in r["files"])
+            ids = {f["i"] for f in r["files"]}
+            r["off"] += sum(f["n"] for f in p.get("files", []) if f["i"] not in ids)  # gelöschte Dateien zählen weiter
+            ok += 1
         except Exception as e:  # noqa: BLE001
             problems.append(f"{a['name']}: Versionen ({e})")
+        r.setdefault("files", [])
+        r["dl"] = max(p.get("dl", 0), r["off"] + sum(f["n"] for f in r["files"]))
         try:
-            threads += comments_of(a["pid"], a["id"])
+            w = widget(a["pid"])
+            r["dl"] = max(r["dl"], int((w.get("downloads") or {}).get("total") or 0))
+            if str(w.get("thumbnail", "")).startswith("https://media.forgecdn.net/"):
+                r["logo"] = w["thumbnail"]
+        except Exception as e:  # noqa: BLE001
+            print(a["name"], "CFWidget:", e)
+        try:
+            mine = comments_of(a["pid"], a["id"])
+            threads += mine
+            r["tab"] = a["tab"] or bool(mine)
         except Exception as e:  # noqa: BLE001
             problems.append(f"{a['name']}: Kommentare ({e})")
             threads += [t for t in oldthreads if t["addon"] == a["id"]]
-        r.setdefault("dl", 0)
-        r.setdefault("files", [])
         addons.append(r)
         time.sleep(0.5)
-    if not ok and not any(a["files"] for a in addons):
+    if not ok:
         print("CurseForge war nicht erreichbar, der alte Stand bleibt.", problems)
         sys.exit(1)
 
@@ -247,7 +236,10 @@ def main():
                 changes[str(f["i"])] = text_of(raw)
                 time.sleep(0.4)
             except Exception as e:  # noqa: BLE001
-                problems.append(f"{a['name']} {f['v']}: Änderungsliste ({e})")
+                if "404" in str(e):
+                    changes[str(f["i"])] = ""  # ohne Änderungsliste hochgeladen
+                else:
+                    problems.append(f"{a['name']} {f['v']}: Änderungsliste ({e})")
 
     budget = 8
     for t in sorted(threads, key=lambda t: -t["m"][-1]["at"]):

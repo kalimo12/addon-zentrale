@@ -176,7 +176,7 @@ function vHist(){return chips('hf',[['alle','Alle',hf==='alle'],...A().map(a=>[a
 function vAddon(id){const a=D.addons.find(x=>x.id===id);if(!a)return'<p class="note">Dieses Addon gibt es nicht.</p>';
   const r=daily(id),t=key(),T=D.threads.filter(x=>x.addon===id),F=a.files,mx=Math.max(1,...F.slice(0,12).map(f=>f.n));
   return`<a class="back" href="#addons">‹ Alle Addons</a><div class="ah">${img(a)}<div><h2>${esc(a.name)}</h2><small>${esc(a.sub)}</small></div></div>
-  ${grid([['Downloads gesamt',nf(a.dl)],['heute',sg(r[t])],['gestern',sg(r[add(t,-1)])],['in 7 Tagen',sg(last(r,7))],['in 30 Tagen',sg(last(r,30))],a.fav!=null&&['Favoriten',nf(a.fav)],['Kommentare',a.tab?nf(T.reduce((s,x)=>s+x.m.length,0)):'aus'],F.length&&[`Versionen seit ${fd(new Date(F[F.length-1].at))}`,nf(F.length)]])}
+  ${grid([['Downloads gesamt',nf(a.dl)],['heute',sg(r[t])],['gestern',sg(r[add(t,-1)])],['in 7 Tagen',sg(last(r,7))],['in 30 Tagen',sg(last(r,30))],['Kommentare',a.tab?nf(T.reduce((s,x)=>s+x.m.length,0)):'aus'],F.length&&[`Versionen seit ${fd(new Date(F[F.length-1].at))}`,nf(F.length)]])}
   <h2>Neue Downloads pro Tag</h2>${bars(id,30,'s')}
   <h2>Versionen</h2>${F.slice(0,12).map(f=>ver(a,f,mx,false)).join('')}${F.length>12?`<div class="act"><button data-all="${esc(id)}">Alle ${nf(F.length)} Versionen</button></div>`:''}
   <h2>Kommentare</h2>${T.length?T.sort((x,y)=>y.m[y.m.length-1].at-x.m[x.m.length-1].at).map(x=>thread(x,false)).join(''):`<p class="note">${a.tab?'Noch keine Kommentare.':'Auf der Seite dieses Addons sind Kommentare ausgeschaltet.'}</p>`}
