@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Addon-Zentrale</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0c4a51">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="app.webmanifest">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&family=Grenze:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#06262a);--ink:light-dark(#08272b,#eefaf8);--soft:light-dark(#4a6669,#a3c4c5);--line:light-dark(#d5e0df,#164349);--card:light-dark(#eaf4f1,#0b343a);--deep:#0c4a51;--gold:#ffcf5c;--up:light-dark(#8a5a00,#ffcf5c);--hot:light-dark(#c93612,#ff7a55);--bar:light-dark(#8fc1bd,#2f7a80)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.45 "Alegreya Sans",system-ui,sans-serif;font-variant-numeric:lining-nums;overflow-x:clip}
+h1,h2,h3,.num{font-family:Grenze,Georgia,serif;font-weight:700;font-variant-numeric:lining-nums tabular-nums;line-height:1.05;margin:0}
+h2{font-size:27px;margin:34px 0 8px}
+main,.in{max-width:1040px;margin:0 auto;padding-inline:max(18px,env(safe-area-inset-left))}
+button,a,input{font:inherit;color:inherit}button{cursor:pointer}a{text-decoration:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+small,.note{color:var(--soft);font-size:15px}.note{margin:14px 0 0}
+
+.top{background:var(--deep);color:#fff;padding:calc(16px + env(safe-area-inset-top)) 0 20px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.head h1{font-size:23px;font-weight:600}
+#re{display:flex;align-items:center;gap:9px;min-height:44px;padding:0 15px;border:1px solid #3b8087;border-radius:22px;background:#0f5960;color:#fff;font-weight:700;font-size:16px}
+#re svg{width:19px;height:19px}#re.on svg{animation:r .8s linear infinite}@keyframes r{to{transform:rotate(360deg)}}
+#total{font-size:clamp(74px,22vw,128px);letter-spacing:-.01em;margin-top:10px}
+.cap{font-size:17px;color:#d3ebea}.cap b{color:var(--gold)}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px}
+.facts>*{border-top:2px solid #3b8087;padding-top:8px;font-size:15px;line-height:1.25}
+.facts b{display:block;font-size:clamp(19px,5.3vw,31px);color:var(--gold)}
+#stand{display:block;margin-top:16px;color:#b9dcdc;font-size:15px}#stand.old{color:var(--gold);font-weight:700}
+
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top);margin-top:calc(-1*env(safe-area-inset-top))}
+nav .in{display:flex}
+nav a{flex:1 1 auto;display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 4px;white-space:nowrap;color:var(--soft);font-weight:700;font-size:16px;border-bottom:3px solid transparent}
+nav a[aria-current=page]{color:var(--ink);border-color:var(--ink)}
+.dot{min-width:21px;padding:0 6px;border-radius:11px;background:var(--hot);color:light-dark(#fff,#2a0d04);font-size:13px;line-height:21px;margin-left:5px;text-align:center}.dot:empty{display:none}
+main{padding-block:10px calc(56px + env(safe-area-inset-bottom))}
+
+.row{display:grid;grid-template-columns:60px minmax(0,1fr) auto;gap:2px 14px;padding:13px 0;border-bottom:1px solid var(--line);align-items:center}
+.row img{grid-row:1/3;width:60px;height:60px}img.l{border-radius:12px;object-fit:cover;background:var(--deep)}
+.row b{font-weight:800;font-size:19px;line-height:1.15;align-self:end}.row .num{font-size:28px;text-align:right;align-self:end}
+.row small{align-self:start;line-height:1.3}.row small:last-child{text-align:right;white-space:nowrap}.up{color:var(--up);font-weight:700}
+@media(min-width:820px){.two{display:grid;grid-template-columns:1fr 1fr;column-gap:44px}}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.chips button{min-height:42px;padding:0 15px;border-radius:21px;border:1px solid var(--line);background:none;font-weight:700;font-size:16px}
+.chips button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+#q{width:100%;min-height:48px;margin-top:16px;padding:0 16px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:17px}
+
+.th{padding:18px 0;border-bottom:1px solid var(--line)}
+.hd{display:flex;gap:10px;align-items:center;font-size:15px;color:var(--soft);margin-bottom:10px}.hd img{width:28px;height:28px;border-radius:7px}
+.tag{margin-left:auto;font-weight:700}.tag.hot{color:var(--hot)}
+.m{background:var(--card);border-radius:4px 14px 14px 14px;padding:11px 14px;margin:8px 34px 0 0}
+.m.me{background:var(--deep);color:#fff;border-radius:14px 4px 14px 14px;margin:8px 0 0 34px}.m.me small{color:#b9dcdc}
+.m.new{box-shadow:inset 4px 0 var(--hot)}
+.m b{overflow-wrap:anywhere}.m p{margin:3px 0 0;white-space:pre-line;overflow-wrap:anywhere}
+.m button{border:0;background:none;padding:6px 0 0;color:inherit;text-decoration:underline;font-size:15px}
+.act{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.act>*{display:inline-flex;align-items:center;min-height:44px;padding:0 15px;border-radius:10px;background:var(--card);border:0;font-weight:700;font-size:16px}.act .ok{background:var(--deep);color:#fff}
+
+details.v{border-bottom:1px solid var(--line)}
+.v summary{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:0 12px;align-items:center;padding:12px 0;cursor:pointer;list-style:none}.v summary::-webkit-details-marker{display:none}
+.v.nx summary{grid-template-columns:minmax(0,1fr) auto}.v summary>:nth-last-child(2){text-align:right}.v img{width:38px;height:38px;border-radius:9px}.v b{font-weight:800}.v .num{font-size:22px;text-align:right}
+.v i{grid-column:1/-1;height:5px;border-radius:3px;background:var(--bar);margin-top:9px}
+.log{padding:2px 0 18px;overflow-wrap:anywhere}.log p{margin:7px 0 0;max-width:70ch}.log p.li{padding-left:16px;text-indent:-16px}.log h3{font-size:20px;margin-top:14px}
+
+#read .num{display:block;font-size:52px;color:var(--ink)}#read{margin:18px 0 0;color:var(--soft)}
+.bars{display:flex;align-items:flex-end;gap:3px;height:210px;margin-top:12px;border-bottom:2px solid var(--ink)}.bars.s{height:120px}
+.bars button{flex:1;max-width:64px;height:100%;border:0;background:none;padding:0;display:flex;align-items:flex-end}
+.bars i{display:block;width:100%;min-height:2px;background:var(--bar);border-radius:3px 3px 0 0}.bars.l{gap:1px}.bars.l i{border-radius:1px 1px 0 0}
+.bars [aria-pressed=true] i{background:light-dark(var(--deep),var(--gold))}
+.ends{display:flex;justify-content:space-between;color:var(--soft);font-size:15px;margin-top:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:16px 14px;margin-top:20px}
+.grid>*{border-top:2px solid var(--line);padding-top:8px;font-size:15px;color:var(--soft);line-height:1.25}.grid b{display:block;font-size:29px;color:var(--ink)}
+.ah{display:flex;gap:16px;align-items:center;margin-top:14px}.ah img{width:84px;height:84px;border-radius:16px}.ah h2{margin:0;font-size:32px}
+.back{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--soft)}
+#toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));translate:-50% 0;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:700;max-width:88vw;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9}#toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <div class="head"><h1>Addon-Zentrale</h1><button id="re"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 4v7h-7"/></svg>Aktualisieren</button></div>
+  <div class="num" id="total">–</div>
+  <div class="cap" id="cap">Downloads mit allen Addons zusammen</div>
+  <div class="facts" id="facts"></div>
+  <span id="stand">Lädt …</span>
+</div></header>
+<nav><div class="in">
+  <a href="#addons">Addons</a><a href="#kommentare">Kommentare<span class="dot" id="dot"></span></a><a href="#versionen">Versionen</a><a href="#verlauf">Verlauf</a>
+</div></nav>
+<main id="main"></main>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const REPO='kalimo12/addon-zentrale',RAW=`https://raw.githubusercontent.com/${REPO}/data/`,API=`https://api.github.com/repos/${REPO}/contents/`;
+const CF='https://www.curseforge.com/wow/addons/';
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const nf=n=>Number(n).toLocaleString('de-DE'),sg=n=>n==null?'–':(n<0?'−':'+')+nf(Math.abs(n)),num=(n,a,b)=>`${nf(n)} ${n===1?a:b}`;
+const st={get(k,d){try{return JSON.parse(localStorage.getItem('az-'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('az-'+k,JSON.stringify(v))}catch{}}};
+const key=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const dd=k=>{const[y,m,t]=k.split('-').map(Number);return new Date(y,m-1,t)},add=(k,n)=>{const d=dd(k);d.setDate(d.getDate()+n);return key(d)};
+const fd=(k,o={day:'numeric',month:'short'})=>(k instanceof Date?k:dd(k)).toLocaleDateString('de-DE',o),hm=d=>d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
+const when=t=>{const d=new Date(t),k=key(d);return(k===key()?'heute':k===add(key(),-1)?'gestern':fd(d,Date.now()-d<28e9?{day:'numeric',month:'short'}:{day:'numeric',month:'short',year:'numeric'}))+', '+hm(d)};
+const SINCE=Date.UTC(2027,0,1,15)/1e3; // alles davor ist schon beantwortet
+
+let D=st.get('data',null),LOG=null,P=st.get('verlauf',null),done=st.get('done',{}),seen=st.get('seen',null),sc=st.get('sc',0);
+let cf='alle',q='',orig={},vf='alle',hf='alle',span=30,pick=null,busy=false;
+const base=seen; // Stand beim letzten Besuch
+
+// Früherer Tagesverlauf aus dem Autorenbereich: kommt einmalig über einen Link und bleibt nur auf diesem Gerät.
+if(location.hash.startsWith('#v=')){try{P=JSON.parse(atob(location.hash.slice(3).replace(/-/g,'+').replace(/_/g,'/')));st.set('verlauf',P);setTimeout(()=>toast('Früherer Verlauf ist übernommen'),900)}catch{}history.replaceState(null,'','#verlauf')}
+
+const A=()=>[...(D?.addons||[])].sort((a,b)=>b.dl-a.dl),by=id=>D.addons.find(a=>a.id===id);
+const img=a=>`<img class="l" src="${esc(/^https:/.test(a.logo||'')?a.logo:'icon-192.png')}" alt="" loading="lazy">`;
+// neue Downloads je Kalendertag: {Tag: Zahl}
+function daily(id){const r={},ids=id==='alle'?D.addons.map(a=>a.id):[id];
+  for(const i of ids){let cum=null,last=null;
+    if(P?.d?.[i]){P.d[i].forEach((n,j)=>{const k=add(P.s,j);r[k]=(r[k]||0)+n});cum=P.d[i].reduce((a,b)=>a+b,0);last=add(P.s,P.d[i].length-1)}
+    for(const k of Object.keys(D.hist).sort()){const v=D.hist[k][i];if(v==null||(last&&k<=last))continue;if(cum!=null)r[k]=(r[k]||0)+Math.max(0,v-cum);cum=v}}
+  return r}
+const last=(r,n)=>{let s=0,hit=0;for(let j=0;j<n;j++){const k=add(key(),-j);if(k in r){s+=r[k];hit++}}return hit>=Math.min(n,2)?s:null};
+const open=t=>{const m=t.m[t.m.length-1];return!m.me&&m.at>SINCE&&done[t.i]!==m.i};
+const isNew=m=>!m.me&&m.at>Math.max(sc,SINCE);
+
+function head(){const r=daily('alle'),T=D.addons.reduce((s,a)=>s+a.dl,0),t=key();
+  $('total').textContent=nf(T);
+  const w=last(r,7),next=[1e3,5e3,1e4].concat([...Array(200)].map((_,i)=>(i+2)*1e4)).find(x=>x>T),rate=w&&w/7;
+  $('cap').innerHTML=`Downloads, noch <b>${nf(next-T)}</b> bis ${nf(next)}${rate?` (${(next-T)/rate<1?'heute oder morgen':'in etwa '+num(Math.ceil((next-T)/rate),'Tag','Tagen')})`:''}`;
+  $('facts').innerHTML=[['heute',r[t]],['gestern',r[add(t,-1)]],['7 Tage',w],['30 Tage',last(r,30)]].map(([l,n])=>`<div><b class="num">${sg(n)}</b>${l}</div>`).join('');
+  const at=new Date(D.at*1e3),old=Date.now()-at>3*36e5,b=base&&T-base.T;
+  $('stand').textContent=`Stand ${when(at)}`+(b>0?` · ${sg(b)} seit deinem letzten Besuch`:'');$('stand').classList.toggle('old',old);
+  $('dot').textContent=D.threads.filter(open).length||''}
+
+function vAddons(){return`<div class="two">${A().map(a=>{const r=daily(a.id),n=r[key()],c=D.threads.filter(t=>t.addon===a.id).reduce((s,t)=>s+t.m.length,0),f=a.files[0];
+  return`<a class="row" href="#a-${esc(a.id)}">${img(a)}<b>${esc(a.name)}</b><span class="num">${nf(a.dl)}</span><small>${f?esc(f.v)+' · '+when(f.at):''}<br>${c?num(c,'Kommentar','Kommentare'):a.tab?'keine Kommentare':'Kommentare aus'}</small><small class="${n>0?'up':''}">${n?sg(n)+' heute':''}</small></a>`}).join('')}</div>`}
+
+const clip=new Set();
+function msg(m){const de=m.de&&!orig[m.i],x=de?m.de:m.t,long=x.length>520&&!clip.has(m.i);
+  return`<div class="m${m.me?' me':''}${isNew(m)?' new':''}"><b>${esc(m.a)}</b> <small>${when(m.at*1e3)}</small><p>${esc(long?x.slice(0,460)+' …':x)}</p>${long?`<button data-c="${m.i}">Ganz anzeigen</button> `:''}${m.de?`<button data-o="${m.i}">${de?'Original':'Deutsch'}</button>`:''}</div>`}
+function thread(t,show=true){const a=by(t.addon),o=open(t),l=t.m[t.m.length-1];
+  return`<article class="th"><div class="hd">${show&&a?img(a):''}<span>${show&&a?esc(a.name):num(t.m.length,'Nachricht','Nachrichten')}</span><span class="tag${o?' hot':''}">${t.pin?'Angeheftet':o?'Offen':l.me?'Beantwortet':'Erledigt'}</span></div>${t.m.map(msg).join('')}<div class="act">${o?`<button class="ok" data-ok="${t.i}" data-l="${l.i}">Erledigt</button>`:''}<a href="${CF+esc(a?.slug)}/comments" target="_blank" rel="noopener">Auf CurseForge antworten</a></div></article>`}
+const chips=(v,L)=>`<div class="chips" data-v="${v}">${L.map(([k,l,on])=>`<button data-k="${esc(k)}" aria-pressed="${on}">${esc(l)}</button>`).join('')}</div>`;
+function tlist(){const s=q.trim().toLowerCase();return D.threads.filter(t=>(cf==='alle'||(cf==='offen'?open(t):t.addon===cf))&&(!s||t.m.some(m=>(m.a+' '+m.t+' '+(m.de||'')).toLowerCase().includes(s)))).sort((a,b)=>b.m[b.m.length-1].at-a.m[a.m.length-1].at)}
+const tl=()=>{const L=tlist();return L.map(t=>thread(t)).join('')||`<p class="note">${cf==='offen'?'Nichts offen. Auf alles ist geantwortet.':'Nichts gefunden.'}</p>`};
+function vKom(){const ids=[...new Set(D.threads.map(t=>t.addon))],n=D.threads.filter(open).length;
+  return`<input id="q" type="search" placeholder="Kommentare durchsuchen" value="${esc(q)}" aria-label="Kommentare durchsuchen">${chips('cf',[['alle','Alle',cf==='alle'],['offen','Offen'+(n?' '+n:''),cf==='offen'],...ids.map(i=>[i,by(i)?.name||i,cf===i])])}<div id="tl">${tl()}</div>`}
+
+function log(i){const t=LOG?.[i];if(!LOG)return'<p class="note">Lädt …</p>';if(!t)return'<p class="note">Für diese Version liegt keine Änderungsliste vor.</p>';
+  let L=t.split('\n'),s=L.findIndex(x=>/^(## |• )?(deutsch|german)\b:?/i.test(x));
+  if(s>=0){let e=L.findIndex((x,i)=>i>s&&/^(## )?(english|englisch|русский|russian)\s*:?\s*$/i.test(x));L=L.slice(s,e<0?undefined:e);L[0]=L[0].replace(/^(## |• )?(deutsch|german)\b:?\s*/i,'')}
+  return L.filter(x=>x.trim()).map(x=>x.startsWith('## ')?`<h3>${esc(x.slice(3))}</h3>`:`<p${x.startsWith('• ')?' class="li"':''}>${esc(x)}</p>`).join('')}
+function ver(a,f,mx,show=true){return`<details class="v${show?'':' nx'}" data-f="${f.i}"><summary>${show?img(a):''}<span><b>${show?esc(a.name)+' ':''}${esc(f.v)}</b><br><small>${when(f.at)}</small></span><span><span class="num">${nf(f.n)}</span><br><small>Downloads</small></span><i style="width:${Math.max(1,f.n/mx*100)}%"></i></summary><div class="log"></div></details>`}
+function vVer(){const L=D.addons.filter(a=>vf==='alle'||a.id===vf).flatMap(a=>a.files.map(f=>[a,f])).sort((x,y)=>y[1].at.localeCompare(x[1].at)),S=L.slice(0,60),mx=Math.max(1,...S.map(x=>x[1].n));
+  return chips('vf',[['alle','Alle',vf==='alle'],...A().map(a=>[a.id,a.name,vf===a.id])])+`<p class="note">${num(L.length,'Version','Versionen')}. Antippen zeigt, was sich geändert hat.</p>`+S.map(([a,f])=>ver(a,f,mx)).join('')}
+
+function bars(id,n,cls=''){const r=daily(id),K=Object.keys(r).sort();if(!K.length)return'<p class="note">Der Verlauf beginnt heute. Ab morgen steht hier für jeden Tag, wie viele Downloads neu dazukamen.</p>';
+  const S=[];for(let j=n-1;j>=0;j--){const k=add(key(),-j);if(k>=K[0])S.push({k,n:r[k]??0})}
+  const p=S.find(x=>x.k===pick)||S[S.length-1],mx=Math.max(1,...S.map(x=>x.n));
+  return`<p id="read"><span class="num">${sg(p.n)}</span>${p.k===key()?'bisher heute':fd(p.k,{weekday:'long',day:'numeric',month:'long'})}</p><div class="bars ${cls}${S.length>40?' l':''}">${S.map(x=>`<button data-d="${x.k}" aria-pressed="${x===p}" aria-label="${fd(x.k)}: ${nf(x.n)}"><i style="height:${x.n/mx*100}%"></i></button>`).join('')}</div><div class="ends"><span>${fd(S[0].k)}</span><span>${S.length>1?'heute':''}</span></div>`}
+const grid=L=>`<div class="grid">${L.filter(Boolean).map(([l,v])=>`<div><b class="num">${v}</b>${l}</div>`).join('')}</div>`;
+function facts(id,n){const r=daily(id),K=Object.keys(r).filter(k=>k>add(key(),-n)&&k<=key());if(K.length<3)return'';
+  const f=K.filter(k=>k<key()),s=f.reduce((a,k)=>a+r[k],0),b=f.reduce((a,k)=>r[k]>r[a]?k:a,f[0]),w=last(r,7),sumr=(a,z)=>{let t=0;for(let j=a;j<z;j++)t+=r[add(key(),-j)]||0;return t},v=sumr(7,14);
+  return grid([['Summe in diesem Zeitraum',nf(s+(r[key()]||0))],['im Schnitt pro Tag',nf(Math.round(s/f.length))],[`bester Tag, ${fd(b)}`,nf(r[b])],v>0&&['gegenüber der Vorwoche',(w>=v?'+':'−')+Math.abs(Math.round((w/v-1)*100))+' %']])}
+function vHist(){return chips('hf',[['alle','Alle',hf==='alle'],...A().map(a=>[a.id,a.name,hf===a.id])])+bars(hf,span)+chips('span',[[14,'14 Tage',span===14],[30,'30 Tage',span===30],[90,'90 Tage',span===90]])+facts(hf,span)}
+
+function vAddon(id){const a=D.addons.find(x=>x.id===id);if(!a)return'<p class="note">Dieses Addon gibt es nicht.</p>';
+  const r=daily(id),t=key(),T=D.threads.filter(x=>x.addon===id),F=a.files,mx=Math.max(1,...F.slice(0,12).map(f=>f.n));
+  return`<a class="back" href="#addons">‹ Alle Addons</a><div class="ah">${img(a)}<div><h2>${esc(a.name)}</h2><small>${esc(a.sub)}</small></div></div>
+  ${grid([['Downloads gesamt',nf(a.dl)],['heute',sg(r[t])],['gestern',sg(r[add(t,-1)])],['in 7 Tagen',sg(last(r,7))],['in 30 Tagen',sg(last(r,30))],a.fav!=null&&['Favoriten',nf(a.fav)],['Kommentare',a.tab?nf(T.reduce((s,x)=>s+x.m.length,0)):'aus'],F.length&&[`Versionen seit ${fd(new Date(F[F.length-1].at))}`,nf(F.length)]])}
+  <h2>Neue Downloads pro Tag</h2>${bars(id,30,'s')}
+  <h2>Versionen</h2>${F.slice(0,12).map(f=>ver(a,f,mx,false)).join('')}${F.length>12?`<div class="act"><button data-all="${esc(id)}">Alle ${nf(F.length)} Versionen</button></div>`:''}
+  <h2>Kommentare</h2>${T.length?T.sort((x,y)=>y.m[y.m.length-1].at-x.m[x.m.length-1].at).map(x=>thread(x,false)).join(''):`<p class="note">${a.tab?'Noch keine Kommentare.':'Auf der Seite dieses Addons sind Kommentare ausgeschaltet.'}</p>`}
+  <div class="act" style="margin-top:28px"><a href="${CF+esc(a.slug)}" target="_blank" rel="noopener">Seite auf CurseForge</a><a href="https://authors.curseforge.com/#/projects/${Number(a.pid)}/general" target="_blank" rel="noopener">Im Autorenbereich bearbeiten</a></div>`}
+
+let view='';
+function draw(){const h=location.hash.slice(1)||'addons',sub=h.startsWith('a-');
+  for(const n of document.querySelectorAll('nav a')){const on=n.hash==='#'+(sub?'addons':h);on?n.setAttribute('aria-current','page'):n.removeAttribute('aria-current')}
+  if(!D)return;head();
+  const opened=[...document.querySelectorAll('details[open]')].map(x=>x.dataset.f);
+  $('main').innerHTML=sub?vAddon(h.slice(2)):({kommentare:vKom,versionen:vVer,verlauf:vHist}[h]||vAddons)();
+  if(h===view)for(const f of opened){const x=document.querySelector(`details[data-f="${f}"]`);if(x)x.open=true}
+  if(h!==view){const n=document.querySelector('nav').offsetTop;if(view&&scrollY>n)scrollTo(0,n);view=h}
+  if(h==='kommentare'||sub)setTimeout(()=>{sc=D.at;st.set('sc',sc)},4000)}
+
+let tt;function toast(s){$('toast').textContent=s;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),3200)}
+async function pull(name,fresh){ // GitHub-API ist sofort aktuell, die Datei-Adresse hat bis zu fünf Minuten Verzug
+  if(fresh)try{const r=await fetch(API+name+'?ref=data&t='+Date.now(),{headers:{Accept:'application/vnd.github.raw+json'},cache:'no-store'});if(r.ok)return await r.json()}catch{}
+  const r=await fetch(RAW+name+'?t='+Math.floor(Date.now()/6e4),{cache:'no-store'});if(!r.ok)throw 0;return r.json()}
+async function load(hand){if(busy)return;busy=true;$('re').classList.add('on');const was=D;
+  try{const[n]=await Promise.all([pull('data.json',true),new Promise(r=>setTimeout(r,hand?700:0))]);
+    const typing=document.activeElement?.id==='q';
+    if(!was||n.at>=was.at){D=n;st.set('data',D);if(typing)head();else draw()}
+    if(hand){const diff=was?n.addons.reduce((s,a)=>s+a.dl,0)-was.addons.reduce((s,a)=>s+a.dl,0):0,c=was?n.threads.reduce((s,t)=>s+t.m.length,0)-was.threads.reduce((s,t)=>s+t.m.length,0):0;
+      toast(diff||c>0?[diff&&sg(diff)+' Downloads',c>0&&num(c,'neuer Kommentar','neue Kommentare')].filter(Boolean).join(', '):`Nichts Neues seit ${hm(new Date(n.at*1e3))}`)}
+    const T=n.addons.reduce((s,a)=>s+a.dl,0);setTimeout(()=>st.set('seen',{T,at:Date.now()}),15000);
+    if(!LOG||hand)pull('changes.json').then(x=>{LOG=x;document.querySelectorAll('details[open]').forEach(fill)}).catch(()=>{})
+  }catch{if(hand||!D)toast(navigator.onLine?'Die Daten sind gerade nicht erreichbar':'Keine Internetverbindung');if(!D)$('stand').textContent='Noch keine Daten'}
+  busy=false;$('re').classList.remove('on')}
+const fill=x=>{x.querySelector('.log').innerHTML=log(x.dataset.f)};
+
+$('re').onclick=()=>load(true);
+$('main').addEventListener('toggle',e=>{if(e.target.matches?.('details.v')&&e.target.open)fill(e.target)},true);
+$('main').addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value;$('tl').innerHTML=tl()}});
+$('main').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=b.dataset,v=b.parentElement.dataset.v,y=scrollY;
+  if(v==='cf')cf=s.k;else if(v==='vf')vf=s.k;else if(v==='hf')hf=s.k;else if(v==='span'){span=+s.k;pick=null}
+  else if(s.d)pick=s.d;else if(s.c)clip.add(+s.c);else if(s.o)orig[s.o]=!orig[s.o];
+  else if(s.ok){done[s.ok]=+s.l;st.set('done',done);toast('Als erledigt markiert')}
+  else if(s.all){vf=s.all;location.hash='versionen';return}else return;
+  draw();scrollTo(0,y)});
+addEventListener('hashchange',draw);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(!D||Date.now()-D.at*1e3>3e5))load()});
+setInterval(()=>{if(!document.hidden)load()},3e5);
+draw();load();
+if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js');
+}
+</script>
+</body>
+</html>

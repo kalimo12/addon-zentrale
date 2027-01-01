@@ -1,0 +1,22 @@
+{
+"100223506":"Ich liebe dein Addon, von den BiS-Items bis zu den nächsten Schritten. Mit dem DPS-Simulator verbringe ich die meiste Wartezeit auf Schlachtfelder. Eine Frage als Krieger: BiS heißt ja das Beste, egal ob Platte, Kette oder Leder. Ich will aber nur Platte. Kann man die Vorschläge danach filtern, auch wenn ich dann nicht die BiS-Brust trage? Danke für deine tolle Arbeit.",
+"100226750":"Ja, PvP-BiS wäre super. Ich wollte nur einen Filter, der Leder und Kette ausblendet, weil ich BiS nur mit Platte anstrebe. Ich weiß, das ist ein etwas alberner Wunsch, also nur, wenn es geht. Das Addon ist schon sehr gut, das wäre nur ein Extra.",
+"100198931":"Noch ein Fehler: Einstellungen, Loot & Rolls, Vorschau anzeigen, dann mit der Maus über das Gold im Beutefenster. Meldung: falsches Argument bei C_TooltipInfo.GetHyperlink, 10-mal aufgetreten (Loot273.lua, Zeile 581).",
+"100199120":"Kein Problem. Gibt es ein GitHub-Projekt oder etwas Ähnliches für solche Meldungen, oder ist es dir hier lieber?",
+"100198334":"Hallo Kalimo, danke für Waystone! Fehlermeldung (Version 1.2.5, Druide Stufe 38): Wenn ich den Ziel-Makroknopf von RestedXP Guides benutze, kommt das Blizzard-Fenster, dass ForeverBiS an einer Aktion gehindert wurde, die nur der Blizzard-Oberfläche erlaubt ist. Das Ziel wird richtig gewählt, das Fenster kommt aber jedes Mal, außerhalb des Kampfes in der offenen Welt (Schlingendorntal), nicht im Dungeon. Es scheint mit PLAYER_TARGET_CHANGED zusammenzuhängen (gesehen in Locate259, LootMatrix42 und DungeonRun). Das Taint-Log bleibt leer, deshalb kann ich keins schicken. Ohne Waystone ist das Fenster weg. Ich teste gern eine Korrektur!",
+"100197788":"Gerade zum Ausprobieren installiert und diesen Fehler bekommen: AutoItemSim98.lua, Zeile 44, Zugriff auf das Feld „player“, das leer ist (nil). Einmal aufgetreten am 27. Dezember um 8:51 Uhr.",
+"100198822":"Danke für die Korrektur und auch für den Fehler mit dem Würfelfenster. Den wollte ich gerade melden, aber du kanntest ihn wohl schon.",
+"100188228":"Mann, das ist ehrlich großartig, tolle Arbeit!",
+"100154264":"In WoW Forever zeigt Waystone 1.2.5.239 für „Halskette verzaubern – Beweglichkeit (+5)“ 8 große glänzende Splitter und 4 magentafarbene Farbstoffe. Seit den Änderungen an den Herstellungskosten vom 8. Dezember sind es jeweils nur noch 2 (Quelle: mobalytics.gg). Könnte das Addon aktualisiert werden?",
+"100152823":"Kann man die Verzauberungen nach Version trennen, also Classic, Forever usw.? Ich bin nach deiner Materialliste gegangen, aber es ist keine Forever-Verzauberung, und die ähnliche braucht ganz andere Materialien.",
+"100156044":"Es werden immer noch falsche Materialien und falsche Verzauberungen angezeigt, ich schicke einen Screenshot.",
+"100151264":"Hat sich erledigt: Einfach die Gestalt wechseln, dann wird es aktualisiert.",
+"100151254":"Das Addon hält mich für einen Wilder-Kampf-Druiden in Katzengestalt, ich bin aber Bären-Tank. Kann ich das nach Klasse, Rolle oder Spezialisierung umstellen?",
+"100073442":"Was ist mit der Karte im Dungeon-Bereich passiert!? Das ist übrigens ein großartiges Addon, tolle Arbeit!",
+"100078950":"Das sieht KLASSE aus. Wie kann ich dir einen Kaffee ausgeben?",
+"100051584":"Großartiges Addon. Es wäre schön, wenn es auch die besten Gegenstände aus Quests zeigen könnte.",
+"100057872":"Im BiS-Bereich. Manche Quests, die ich hatte, gaben viel größere Verbesserungen, als mir klar war, mehr als Dungeons auf dieser Stufe.",
+"100063913":"Auch so, wie es ist, ist es ein großartiges Addon. Vielen Dank für deine harte Arbeit.",
+"8680423":"Vor dem heutigen Update konnte ich die Dungeonkarte offen lassen und die anderen Seiten des Addons schließen. Nach dem Update geht das nicht mehr. Kannst du das zurücknehmen oder als Option anbieten?",
+"8683534":"Danke dir, ich weiß die schnelle Antwort zu schätzen."
+}
