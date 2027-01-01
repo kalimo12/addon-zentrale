@@ -1,0 +1,57 @@
+name: Daten holen
+
+on:
+  schedule:
+    - cron: "4,19,34,49 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [update.py, tr.json, .github/workflows/daten.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daten
+  cancel-in-progress: false
+
+jobs:
+  holen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - name: Datenzweig vorbereiten
+        run: |
+          git config user.name "addon-zentrale"
+          git config user.email "addon-zentrale@users.noreply.github.com"
+          if git fetch --depth 1 origin data; then
+            git worktree add -B data d FETCH_HEAD
+          else
+            git worktree add --detach d
+            cd d && git checkout --orphan data && git rm -rfq .
+          fi
+      # GitHub startet geplante Läufe oft nur etwa einmal pro Stunde.
+      # Darum schaut jeder geplante Lauf dreimal nach, im Abstand von 15 Minuten.
+      - name: CurseForge abfragen und speichern
+        run: |
+          runden=1
+          [ "${{ github.event_name }}" = "schedule" ] && runden=3
+          fehler=0
+          for r in $(seq $runden); do
+            [ $r -gt 1 ] && sleep 900
+            if python3 update.py d; then
+              cd d && git add -A
+              if git rev-parse -q --verify HEAD >/dev/null; then git commit -q --amend -m "Stand $(date -u +%FT%TZ)"; else git commit -q -m "Stand $(date -u +%FT%TZ)"; fi
+              git push -q -f origin data
+              cd ..
+            else fehler=$((fehler+1)); fi
+          done
+          [ $fehler -lt $runden ]
+      # GitHub pausiert geplante Läufe nach 60 Tagen ohne Änderung im Projekt.
+      - name: Monatliches Lebenszeichen
+        if: github.event_name == 'schedule'
+        run: |
+          if [ $(( $(date +%s) - $(git log -1 --format=%ct) )) -gt $(( 40 * 86400 )) ]; then
+            date -u +%F > lebenszeichen.txt && git add lebenszeichen.txt && git commit -m "Lebenszeichen" && git push origin HEAD:main
+          fi
